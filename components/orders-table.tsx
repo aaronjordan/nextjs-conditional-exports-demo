@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { getAllOrders } from "@/lib/get-orders";
 import type { Tables } from "@/lib/supabase/db.types";
 import { OrderActions } from "./order-actions";
 import { Button } from "./ui/button";
@@ -12,16 +14,33 @@ import {
   TableRow,
 } from "./ui/table";
 
-export function OrdersTable() {
-  const orders: Tables<"orders">[] = [
-    { id: 101, name: "Aaron", drink: "Chai Latte", size: "medium", hot: true },
-    { id: 102, name: "Juan", drink: "Cappucino", size: null, hot: null },
-  ];
+interface OrdersTableProps {
+  initialOrders: Tables<"orders">[];
+}
+
+export function OrdersTable(props: OrdersTableProps) {
+  const [loading, setLoading] = useState(false);
+  const [orders, setOrders] = useState(props.initialOrders);
+
+  // Please use `react-query` instead of this in prod 🙂
+  const onRefresh = async () => {
+    if (loading) return;
+    setLoading(true);
+    const newOrders = getAllOrders();
+    await new Promise((r) => setTimeout(r, 1800)); // ensure a little load time
+    setOrders(await newOrders);
+    setLoading(false);
+  };
 
   return (
     <div className="flex-1 flex flex-col gap-4">
-      <Button variant="outline">Refresh Orders</Button>
-      <Table>
+      <Button onClick={onRefresh} variant="outline">
+        Refresh Orders
+      </Button>
+      <Table
+        className="transition-opacity duration-300 ease-out opacity-100 data-[loading=true]:opacity-60 data-[loading=true]:pointer-events-none"
+        data-loading={loading}
+      >
         <TableHeader>
           <TableRow>
             <TableHead>Actions</TableHead>

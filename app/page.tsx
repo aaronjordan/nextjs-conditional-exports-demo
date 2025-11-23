@@ -6,8 +6,11 @@ import { hasEnvVars } from "@/lib/utils";
 import Link from "next/link";
 import { Suspense } from "react";
 import { OrdersTable } from "../components/orders-table";
+import { getAllOrders } from "@/lib/get-orders.server";
 
-export default function Home() {
+export default async function Home() {
+  const orders = await getAllOrders();
+
   return (
     <main className="min-h-screen flex flex-col items-center">
       <div className="flex-1 w-full flex flex-col gap-20 items-center">
@@ -29,7 +32,7 @@ export default function Home() {
           </div>
         </nav>
         <main className="flex-1 size-full flex flex-col gap-6 px-4 max-w-5xl">
-          <OrdersTable />
+          <OrdersTable initialOrders={orders} />
         </main>
 
         <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
