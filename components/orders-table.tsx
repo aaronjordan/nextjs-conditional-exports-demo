@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { getAllOrders } from "@/lib/get-orders";
-import type { Tables } from "@/lib/supabase/db.types";
+import type { Tables } from "@repo/supabase/types";
 import { OrderActions } from "./order-actions";
 import { Button } from "./ui/button";
 import {

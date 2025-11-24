@@ -1,0 +1,17 @@
+{
+  "name": "@repo/supabase",
+  "dependencies": {
+    "next": "latest",
+    "@supabase/ssr": "latest",
+    "@supabase/supabase-js": "latest"
+  },
+  "exports": {
+    "./client": {
+      "types": "./src/create.d.ts",
+      "react-server": "./src/server.ts",
+      "default": "./src/client.ts"
+    },
+    "./proxy": "./src/proxy.ts",
+    "./types": "./src/db.types.ts"
+  }
+}

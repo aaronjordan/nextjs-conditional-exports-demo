@@ -1,4 +1,4 @@
-import type { Tables } from "@/lib/supabase/db.types";
+import type { Tables } from "@repo/supabase/types";
 import { Button } from "./ui/button";
 
 interface OrderActionsProps {

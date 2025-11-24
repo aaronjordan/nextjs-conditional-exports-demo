@@ -1,5 +1,5 @@
-import { createClient } from "#supabase";
-import type { Tables } from "./supabase/db.types";
+import { createClient } from "@repo/supabase/client";
+import type { Tables } from "@repo/supabase/types";
 
 export async function getAllOrders(): Promise<Tables<"orders">[]> {
   const supabase = await createClient();
