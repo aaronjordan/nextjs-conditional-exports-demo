@@ -6,7 +6,7 @@ import { hasEnvVars } from "@/lib/utils";
 import Link from "next/link";
 import { Suspense } from "react";
 import { OrdersTable } from "../components/orders-table";
-import { getAllOrders } from "@/lib/get-orders.server";
+import { getAllOrders } from "@/lib/get-orders";
 
 export default async function Home() {
   const orders = await getAllOrders();

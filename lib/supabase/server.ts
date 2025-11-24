@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import type { CreateClientFn } from "./create";
 import type { Database } from "./db.types";
 
 /**
@@ -7,7 +8,7 @@ import type { Database } from "./db.types";
  * global variable. Always create a new client within each function when using
  * it.
  */
-export async function createClient() {
+export const createClient: CreateClientFn = async () => {
   const cookieStore = await cookies();
 
   return createServerClient<Database>(
@@ -33,4 +34,4 @@ export async function createClient() {
       },
     }
   );
-}
+};
